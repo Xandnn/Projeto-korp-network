@@ -1,0 +1,80 @@
+services:
+
+  http-server-projeto-korp:
+    build: .
+
+    container_name: http-server-projeto-korp
+
+    expose:
+      - "8080"
+
+    restart: unless-stopped
+
+    networks:
+      - korp-network
+
+
+  prometheus:
+    image: prom/prometheus:latest
+
+    container_name: prometheus
+
+    ports:
+      - "9090:9090"
+
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+
+    restart: unless-stopped
+
+    networks:
+      - korp-network
+
+
+  grafana:
+    image: grafana/grafana:latest
+
+    container_name: grafana
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+    restart: unless-stopped
+
+    networks:
+      - korp-network
+
+
+  nginx:
+    image: nginx:latest
+
+    container_name: nginx
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+
+    depends_on:
+      - http-server-projeto-korp
+
+    restart: unless-stopped
+
+    networks:
+      - korp-network
+
+
+networks:
+  korp-network:
+    name: korp-network
+    driver: bridge
+
+
+volumes:
+  grafana-data:
+  prometheus-data:

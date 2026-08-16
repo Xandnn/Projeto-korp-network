@@ -1,0 +1,6 @@
+---
+- name: Criar rede Docker korp-network
+  community.docker.docker_network:
+    name: korp-network
+    driver: bridge
+    state: present

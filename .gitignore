@@ -1,0 +1,28 @@
+# Go
+*.exe
+*.out
+*.test
+server
+
+# Binários compilados
+cmd/server/server
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+
+# Backups
+*.bak
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+
+# Variáveis de ambiente
+.env
+.env.*

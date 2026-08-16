@@ -1,0 +1,11 @@
+---
+- name: Provisionar ambiente Projeto Korp
+  hosts: local
+  become: true
+
+  roles:
+    - docker
+    - network
+    - application
+    - monitoring
+    - validation

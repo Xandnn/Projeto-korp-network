@@ -1,0 +1,18 @@
+---
+
+- name: Verificar configuração do NGINX
+  ansible.builtin.stat:
+    path: "{{ playbook_dir }}/../nginx/conf.d/http-server-projeto-korp.conf"
+  register: nginx_config
+
+- name: Validar existência da configuração do NGINX
+  ansible.builtin.assert:
+    that:
+      - nginx_config.stat.exists
+    fail_msg: "Arquivo de configuração do NGINX não encontrado."
+    success_msg: "Configuração do NGINX encontrada."
+
+- name: Executar Docker Compose com build
+  ansible.builtin.command: docker compose up -d --build
+  args:
+    chdir: "{{ playbook_dir }}/.."

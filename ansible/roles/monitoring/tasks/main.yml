@@ -1,0 +1,25 @@
+---
+
+- name: Verificar configuração do Prometheus
+  ansible.builtin.stat:
+    path: "{{ playbook_dir }}/../prometheus/prometheus.yml"
+  register: prometheus_config
+
+- name: Validar existência da configuração do Prometheus
+  ansible.builtin.assert:
+    that:
+      - prometheus_config.stat.exists
+    fail_msg: "Arquivo prometheus/prometheus.yml não encontrado."
+    success_msg: "Configuração do Prometheus encontrada."
+
+- name: Ler configuração do Prometheus
+  ansible.builtin.slurp:
+    src: "{{ playbook_dir }}/../prometheus/prometheus.yml"
+  register: prometheus_file
+
+- name: Validar target da aplicação no Prometheus
+  ansible.builtin.assert:
+    that:
+      - "'http-server-projeto-korp:8080' in (prometheus_file.content | b64decode)"
+    fail_msg: "Target da aplicação não encontrado na configuração do Prometheus."
+    success_msg: "Target http-server-projeto-korp:8080 encontrado."
